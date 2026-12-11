@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# 关键是让运行器用北京时间，否则 date.today() 会是 UTC 日期
+env:
+  TZ: Asia/Shanghai
+  PYTHONUNBUFFERED: '1'
+
 jobs:
   push:
     runs-on: ubuntu-latest
