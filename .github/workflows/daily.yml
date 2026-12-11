@@ -1,0 +1,51 @@
+name: 美股财报预警
+
+on:
+  schedule:
+    # GitHub Actions 用 UTC 时间。北京时间 08:00 = UTC 00:00
+    - cron: '0 0 * * *'
+    # 北京时间 20:00 = UTC 12:00（美股开盘前的二次提醒，不需要可删掉这行）
+    - cron: '0 12 * * *'
+  workflow_dispatch:        # 允许在网页上手动点击运行
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 财报历史、营收、市盈率这些很少变，缓存起来能少打几十个请求
+      - name: 恢复历史数据缓存
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: earnings-cache-${{ github.run_id }}
+          restore-keys: |
+            earnings-cache-
+
+      - name: 生成并推送财报预警
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: |
+          python earnings_push.py --push --detail 14 --format html
+
+      # 把生成的 HTML 存成构建产物，方便在网页上点开查看
+      - name: 上传 HTML 快照
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: earnings-html
+          path: earnings.html
+          if-no-files-found: ignore
+          retention-days: 14

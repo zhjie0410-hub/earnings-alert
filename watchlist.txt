@@ -1,0 +1,19 @@
+# 关注的美股代码，一行一个
+# 这是从 OKX 委托单里自动提取的 17 个，可自行增删
+AAPL
+ALAB
+AMD
+AMZN
+ARM
+DELL
+GOOGL
+INTC
+META
+MRVL
+MSFT
+MU
+NVDA
+ORCL
+SNDK
+TSLA
+TSM

@@ -1,0 +1,35 @@
+# ---- 密钥与隐私（最高优先级）----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+credentials.json
+secrets/
+state_env.json
+storage_state.json
+*state_env*.json
+
+# ---- 运行时产物 ----
+data/
+earnings.html
+orders_enriched.csv
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
+
+# ---- 日志与临时 ----
+*.log
+logs/
+tmp/
+.cache/

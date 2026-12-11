@@ -1,0 +1,54 @@
+project:
+  name: "earnings-alert"
+  local_path: "D:/ds交易/github_repo"
+  branch: "main"
+  visibility: "public"
+
+# 必须上传（白名单，逐条列出）
+include:
+  - "README.md"
+  - "watchlist.txt"
+  - ".gitignore"
+  - "deploy.spec.yaml"
+  - "earnings_push.py"
+  - "earnings_hist.py"
+  - "earnings_view.py"
+  - "sec_filings.py"
+  - ".github/workflows/daily.yml"
+
+# 绝对不上传
+exclude:
+  - ".env"
+  - ".env.*"
+  - "*.key"
+  - "*.pem"
+  - "credentials.json"
+  - "secrets/"
+  - "data/"
+  - "earnings.html"
+  - "orders_enriched.csv"
+  - "__pycache__/"
+  - "*.py[cod]"
+  - ".venv/"
+  - "venv/"
+  - "*.log"
+  - "logs/"
+  - ".DS_Store"
+  - "Thumbs.db"
+
+# 由用户本人在 GitHub 网页填写，值不写在这里
+secrets:
+  - name: "PUSHPLUS_TOKEN"
+    desc: "PushPlus 微信推送 token"
+    source: "https://www.pushplus.plus 微信扫码登录后复制"
+
+repo_settings:
+  actions_write_permission: true
+  enable_workflow: true
+  pages: false
+
+verify:
+  way: "workflow_dispatch"
+  workflow: ".github/workflows/daily.yml"
+  inputs: {}
+  expect_steps: ["拉取代码", "安装 Python", "恢复历史数据缓存", "生成并推送财报预警", "上传 HTML 快照"]
